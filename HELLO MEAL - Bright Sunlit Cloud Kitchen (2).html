@@ -1,0 +1,2247 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HELLO MEAL — Azadpur's 4.6★ Gourmet Cloud Kitchen (8 AM – 2 AM)</title>
+  <meta name="description" content="HELLO MEAL — Rated 4.6★ by 600+ foodies in Azadpur & North Delhi. Royal Indian Thalis, sizzling Indo-Chinese, and creamy baked pastas open 8:00 AM to 2:00 AM daily." />
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Custom Design Tokens -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FFFBF5',
+            peach: '#FFF3E8',
+            warmborder: '#F3E5D8',
+            flame: '#E8451E',
+            flamehover: '#CC3612',
+            marigold: '#F59E0B',
+            amberlight: '#FEF3C7',
+            herb: '#15803D',
+            whatsapp: '#25D366',
+            espresso: '#1F1815',
+            taupe: '#6B5C54',
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(31, 24, 21, 0.08)',
+            elevated: '0 20px 45px -15px rgba(232, 69, 30, 0.14)',
+            flame: '0 12px 28px -6px rgba(232, 69, 30, 0.36)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFBF5;
+      color: #1F1815;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Hide Scrollbars for Horizontal Pill Strips */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Frosted Bright Glass Header */
+    .glass-sunlit {
+      background: rgba(255, 251, 245, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid #F3E5D8;
+    }
+
+    /* Smooth Infinite Marquee */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 30s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+
+    /* Cart Badge Pop Animation */
+    @keyframes badgePop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.28); }
+      100% { transform: scale(1); }
+    }
+    .pop-animate {
+      animation: badgePop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Official Indian FSSAI Veg / Non-Veg Indicators */
+    .fssai-veg {
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid #15803D;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      flex-shrink: 0;
+    }
+    .fssai-veg::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #15803D;
+    }
+    .fssai-nonveg {
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid #DC2626;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      flex-shrink: 0;
+    }
+    .fssai-nonveg::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #DC2626;
+    }
+
+    /* Custom Flame Range Slider */
+    input[type='range'].flame-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #F3E5D8;
+      height: 8px;
+      border-radius: 9999px;
+      outline: none;
+    }
+    input[type='range'].flame-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #E8451E;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 4px 12px rgba(232, 69, 30, 0.45);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type='range'].flame-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+  </style>
+</head>
+
+<body class="bg-ivory text-espresso selection:bg-flame selection:text-white">
+
+  <!-- =========================================================
+       TOP ANNOUNCEMENT STRIP
+       ========================================================= -->
+  <div class="bg-gradient-to-r from-flame via-[#F26419] to-marigold text-white text-xs sm:text-sm font-semibold py-2.5 px-4 text-center">
+    <p class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+      <span>🔥 Flat <strong>10% OFF</strong> Direct Orders + <strong>FREE Delivery</strong> above ₹299</span>
+      <span class="hidden sm:inline opacity-75">|</span>
+      <span>Open Daily 8:00 AM – 2:00 AM</span>
+    </p>
+  </div>
+
+  <!-- =========================================================
+       1. STICKY GLASSMORPHIC HEADER
+       ========================================================= -->
+  <header class="sticky top-0 z-40 glass-sunlit">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-3">
+        <!-- Brand Logo & Subtitle -->
+        <a href="#top" class="flex items-center gap-3 group shrink-0">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-flame to-marigold flex items-center justify-center shadow-flame text-white group-hover:scale-105 transition-transform">
+            <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3c.5 2 2 3 2 5a2 2 0 1 1-4 0c0-2 1.5-3 2-5Z" fill="currentColor" stroke="none"/>
+              <path d="M4 17h16"/>
+              <path d="M6 17a6 6 0 0 1 12 0"/>
+              <path d="M2 20h20"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-espresso block leading-none">
+              HELLO MEAL
+            </span>
+            <span class="text-[10px] font-bold tracking-[0.18em] uppercase text-flame block mt-1">
+              AZADPUR • EST. CLOUD KITCHEN
+            </span>
+          </div>
+        </a>
+
+        <!-- Live IST Kitchen Status Pill (Desktop) -->
+        <div id="ist-status-pill" class="hidden xl:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-bold text-herb">
+          <span id="ist-status-dot" class="w-2 h-2 rounded-full bg-herb animate-pulse"></span>
+          <span id="ist-status-text">Open Now · Till 2:00 AM</span>
+        </div>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-taupe">
+          <a href="#menu" class="hover:text-flame transition-colors">Menu</a>
+          <a href="#party-orders" class="hover:text-flame transition-colors">Party Orders</a>
+          <a href="#reviews" class="hover:text-flame transition-colors">Reviews</a>
+          <a href="#location" class="hover:text-flame transition-colors">Location</a>
+        </nav>
+
+        <!-- Right Action Buttons -->
+        <div class="flex items-center gap-2">
+          <!-- Call / WhatsApp Pill Button -->
+          <button
+            type="button"
+            data-open-contact="Hi HELLO MEAL! I would like to place a direct order."
+            class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-whatsapp hover:bg-[#1ebe5d] text-white text-xs font-bold shadow-soft transition-all"
+            aria-label="Call or WhatsApp Kitchen"
+          >
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+            <span class="hidden sm:inline">Call / WhatsApp</span>
+          </button>
+
+          <!-- Cart Button -->
+          <button
+            id="nav-cart-btn"
+            type="button"
+            class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-white border border-warmborder hover:border-flame shadow-soft text-espresso transition-all"
+            aria-label="Open Cart"
+          >
+            <svg class="w-4 h-4 text-flame shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+              <path d="M3 6h18"/>
+              <path d="M16 10a4 4 0 0 1-8 0"/>
+            </svg>
+            <span id="nav-cart-count" class="w-5 h-5 rounded-full bg-flame text-white text-[11px] font-bold flex items-center justify-center">0</span>
+            <span id="nav-cart-total" class="hidden sm:inline text-xs font-bold text-espresso">₹0</span>
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            class="lg:hidden p-2.5 rounded-xl bg-white border border-warmborder text-espresso hover:text-flame"
+            aria-label="Toggle Menu"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" x2="20" y1="12" y2="12"/>
+              <line x1="4" x2="20" y1="6" y2="6"/>
+              <line x1="4" x2="20" y1="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-warmborder px-5 py-5 space-y-4 shadow-soft">
+      <div id="mobile-ist-pill" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-bold text-herb">
+        <span id="mobile-ist-dot" class="w-2 h-2 rounded-full bg-herb animate-pulse"></span>
+        <span id="mobile-ist-text">Open Now · Till 2:00 AM</span>
+      </div>
+      <div class="flex flex-col space-y-2.5 text-sm font-semibold text-espresso">
+        <a href="#menu" class="mobile-nav-link py-1.5 hover:text-flame">Signature Menu</a>
+        <a href="#party-orders" class="mobile-nav-link py-1.5 hover:text-flame">Party &amp; Bulk Orders</a>
+        <a href="#reviews" class="mobile-nav-link py-1.5 hover:text-flame">Verified Reviews (4.6★)</a>
+        <a href="#location" class="mobile-nav-link py-1.5 hover:text-flame">Azadpur Location &amp; Zones</a>
+      </div>
+      <div class="pt-3 border-t border-warmborder flex gap-2.5">
+        <button
+          type="button"
+          data-open-contact="Hi HELLO MEAL! I would like to place a direct order."
+          class="flex-1 inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-whatsapp text-white text-xs font-bold"
+        >
+          Call / WhatsApp
+        </button>
+        <a href="tel:+918851164089" class="flex-1 inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-peach border border-warmborder text-xs font-bold text-espresso">
+          Call Now
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       2. BRIGHT SPLIT HERO
+       ========================================================= -->
+  <section id="top" class="relative overflow-hidden pt-10 pb-14 lg:pt-16 lg:pb-20">
+    <!-- Soft Sunlit Ambient Glows -->
+    <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-marigold/15 blur-3xl pointer-events-none"></div>
+    <div class="absolute top-1/3 -right-24 w-96 h-96 rounded-full bg-flame/10 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Copy & CTAs -->
+        <div class="lg:col-span-6">
+          <div class="flex flex-wrap items-center gap-2 mb-5">
+            <a href="#reviews" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amberlight border border-marigold/40 text-xs font-extrabold text-espresso hover:bg-marigold/20 transition-colors">
+              <span class="text-marigold text-sm leading-none">★</span>
+              <span>4.6 ★ (600+ Google Reviews)</span>
+            </a>
+            <span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-peach border border-warmborder text-xs font-bold text-flame">
+              Azadpur • Est. Cloud Kitchen
+            </span>
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-espresso leading-[1.08] tracking-tight">
+            North Delhi's Favorite <span class="text-flame italic">Gourmet Kitchen</span>, Open Till 2 AM.
+          </h1>
+
+          <p class="text-base sm:text-lg text-taupe leading-relaxed mt-5 max-w-xl">
+            From royal Maharaja Thalis and smoky Indo-Chinese woks to bubbling baked pastas — freshly prepared to order in Azadpur from <strong>8:00 AM to 2:00 AM</strong> daily.
+          </p>
+
+          <!-- Action CTAs -->
+          <div class="mt-8 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
+            <a
+              href="#menu"
+              class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-flame hover:bg-flamehover text-white text-sm font-bold shadow-flame transition-all hover:-translate-y-0.5"
+            >
+              Explore Signature Menu
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              </svg>
+            </a>
+
+            <button
+              type="button"
+              data-open-contact="Hi HELLO MEAL! I want to place a Self-Pickup or direct order."
+              class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-white hover:bg-peach border-2 border-espresso/15 hover:border-flame text-espresso text-sm font-bold shadow-soft transition-all"
+            >
+              <svg class="w-4 h-4 text-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              Call / Self-Pickup
+            </button>
+          </div>
+
+          <!-- Trust Highlights -->
+          <div class="mt-9 pt-7 border-t border-warmborder grid grid-cols-3 gap-4">
+            <div class="flex items-start gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-emerald-50 flex items-center justify-center text-herb shrink-0 font-extrabold text-sm">
+                %
+              </div>
+              <div>
+                <p class="text-xs sm:text-sm font-extrabold text-espresso">10% Direct Off</p>
+                <p class="text-[11px] text-taupe">Auto-applied</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-peach flex items-center justify-center text-flame shrink-0 font-extrabold text-sm">
+                ₹0
+              </div>
+              <div>
+                <p class="text-xs sm:text-sm font-extrabold text-espresso">Free Delivery</p>
+                <p class="text-[11px] text-taupe">Orders ₹299+</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-amberlight flex items-center justify-center text-marigold shrink-0 font-extrabold text-sm">
+                ★
+              </div>
+              <div>
+                <p class="text-xs sm:text-sm font-extrabold text-espresso">Freshly Made</p>
+                <p class="text-[11px] text-taupe">Piping Hot</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Editorial Food Collage -->
+        <div class="lg:col-span-6 relative">
+          <div class="grid grid-cols-12 gap-3.5 sm:gap-4 items-center">
+            <!-- Primary Card: Maharaja Thali -->
+            <div class="col-span-7 relative rounded-3xl overflow-hidden shadow-elevated border-4 border-white aspect-[4/5] bg-peach">
+              <img
+                src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=900&q=85"
+                alt="Maharaja Deluxe Veg Thali"
+                class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+              />
+              <div class="absolute bottom-3 left-3 right-3 p-3 rounded-2xl bg-white/95 backdrop-blur-md shadow-soft flex items-center justify-between">
+                <div>
+                  <p class="text-[10px] font-extrabold uppercase tracking-wider text-flame">Bestseller</p>
+                  <p class="text-xs sm:text-sm font-bold text-espresso">Maharaja Deluxe Thali</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-peach text-flame text-xs font-extrabold">₹249</span>
+              </div>
+            </div>
+
+            <!-- Secondary Stacked Cards -->
+            <div class="col-span-5 flex flex-col gap-3.5 sm:gap-4">
+              <div class="relative rounded-3xl overflow-hidden shadow-soft border-4 border-white aspect-square bg-peach">
+                <img
+                  src="https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=700&q=85"
+                  alt="Street-Style Veg Hakka Noodles"
+                  class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                />
+                <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-white/95 text-[10px] font-extrabold text-espresso shadow-sm">
+                  🔥 Indo-Chinese
+                </span>
+              </div>
+
+              <div class="relative rounded-3xl overflow-hidden shadow-soft border-4 border-white aspect-square bg-peach">
+                <img
+                  src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=700&q=85"
+                  alt="Creamy Makhani Baked Penne Pasta"
+                  class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                />
+                <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-white/95 text-[10px] font-extrabold text-espresso shadow-sm">
+                  🍝 Baked Pasta
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating Glass Badges -->
+          <div class="hidden sm:flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white/95 backdrop-blur-md border border-warmborder shadow-elevated absolute -top-4 right-4">
+            <span class="w-2.5 h-2.5 rounded-full bg-herb animate-pulse"></span>
+            <p class="text-xs font-extrabold text-espresso">10% Off <span class="text-flame">Direct Orders</span></p>
+          </div>
+
+          <div class="hidden sm:flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-white/95 backdrop-blur-md border border-warmborder shadow-elevated absolute -bottom-4 left-4">
+            <div class="w-8 h-8 rounded-full bg-peach text-flame flex items-center justify-center font-bold text-sm">
+              ⚡
+            </div>
+            <div>
+              <p class="text-xs font-extrabold text-espresso">15–25 Min Dispatch</p>
+              <p class="text-[11px] text-taupe font-semibold">Azadpur Express Hub</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. ANIMATED TANDOORI FLAME ORANGE MARQUEE STRIP
+       ========================================================= -->
+  <div class="bg-flame text-white py-3.5 overflow-hidden border-y border-flamehover">
+    <div class="animate-marquee flex items-center gap-8 text-xs sm:text-sm font-extrabold uppercase tracking-[0.15em]">
+      <span>Royal Thalis</span><span>•</span>
+      <span>Crispy Honey Chilli Potato</span><span>•</span>
+      <span>Creamy Baked Pasta</span><span>•</span>
+      <span>Open 8 AM – 2 AM</span><span>•</span>
+      <span>10% Off Direct Orders</span><span>•</span>
+      <span>Azadpur Express Dispatch</span><span>•</span>
+      <span>Royal Thalis</span><span>•</span>
+      <span>Crispy Honey Chilli Potato</span><span>•</span>
+      <span>Creamy Baked Pasta</span><span>•</span>
+      <span>Open 8 AM – 2 AM</span><span>•</span>
+      <span>10% Off Direct Orders</span><span>•</span>
+      <span>Azadpur Express Dispatch</span><span>•</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       4. OUR SIGNATURE MENU SECTION (ALL 18 DISHES)
+       ========================================================= -->
+  <section id="menu" class="py-16 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Heading & Subtitle -->
+      <div class="mb-6">
+        <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.2em] text-flame">
+          ✦ Freshly Prepared to Order
+        </span>
+        <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-espresso mt-1.5">
+          Our Signature <span class="text-flame italic">Menu</span>
+        </h2>
+        <p class="text-sm sm:text-base text-taupe mt-2 max-w-xl">
+          Add your favorites below — your <strong>10% Direct Order Discount</strong> is applied automatically in the cart.
+        </p>
+      </div>
+
+      <!-- Search & Pure Veg Filter Bar (Clean Flex Alignment, Zero Overlap) -->
+      <div class="flex flex-col md:flex-row items-stretch md:items-center gap-3 mb-7">
+        <!-- Dish Search Pill -->
+        <div class="flex items-center bg-white border border-warmborder rounded-full p-1.5 shadow-sm focus-within:border-flame focus-within:ring-2 focus-within:ring-flame/20 transition-all w-full md:flex-1">
+          <span class="pl-3 pr-2 text-taupe flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.3-4.3"/>
+            </svg>
+          </span>
+          <input
+            id="menu-search-input"
+            type="text"
+            placeholder="Search thali, pasta, noodles..."
+            aria-label="Search dishes"
+            class="w-full bg-transparent text-sm text-espresso placeholder:text-taupe/70 focus:outline-none py-1.5 min-w-0"
+          />
+          <button
+            id="menu-search-clear"
+            type="button"
+            aria-label="Clear search"
+            class="hidden p-1.5 mr-1 rounded-full text-taupe hover:text-flame hover:bg-peach transition-colors shrink-0"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+            </svg>
+          </button>
+          <button
+            id="menu-search-btn"
+            type="button"
+            class="px-5 py-2 rounded-full bg-flame hover:bg-flamehover text-white text-xs font-extrabold shadow-sm transition-all shrink-0"
+          >
+            Search
+          </button>
+        </div>
+
+        <!-- Pure Veg Only Toggle Pill -->
+        <button
+          id="veg-only-toggle"
+          type="button"
+          role="switch"
+          aria-checked="false"
+          class="inline-flex items-center justify-between gap-3 bg-white border border-warmborder hover:border-herb/50 rounded-full px-4 py-2.5 shadow-sm cursor-pointer transition-all shrink-0"
+        >
+          <span class="inline-flex items-center gap-2.5">
+            <span class="fssai-veg" aria-hidden="true"></span>
+            <span class="text-xs sm:text-sm font-bold text-espresso whitespace-nowrap">Pure Veg Only</span>
+          </span>
+          <span id="veg-toggle-track" class="w-11 h-6 rounded-full bg-warmborder p-0.5 flex items-center transition-colors duration-200 shrink-0">
+            <span id="veg-toggle-knob" class="w-5 h-5 rounded-full bg-white shadow-sm transform translate-x-0 transition-transform duration-200"></span>
+          </span>
+        </button>
+      </div>
+
+      <!-- Sticky Category Tabs -->
+      <div class="sticky top-20 z-30 bg-ivory/95 backdrop-blur-md py-3.5 -mx-4 px-4 sm:mx-0 sm:px-0 border-y border-warmborder mb-9">
+        <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+          <!-- Populated immediately on load -->
+        </div>
+      </div>
+
+      <!-- Menu Cards Grid (1 col mobile, 2 col tablet, 3 col desktop) -->
+      <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated immediately on load with all 18 dishes -->
+      </div>
+
+      <!-- Empty Filter State -->
+      <div id="menu-empty" class="hidden text-center py-16 px-6 rounded-3xl bg-white border border-warmborder shadow-soft">
+        <p class="text-4xl mb-3">🍽️</p>
+        <h3 class="font-display text-2xl font-bold text-espresso">No matching dishes found</h3>
+        <p class="text-sm text-taupe mt-1">Try clearing your search or switching filters to browse all 18 signature dishes.</p>
+        <button id="reset-filters-btn" type="button" class="mt-5 px-6 py-2.5 rounded-full bg-flame hover:bg-flamehover text-white text-xs font-bold shadow-flame transition-all">
+          Reset Filters
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. PARTY & BULK CATERING ESTIMATOR
+       ========================================================= -->
+  <section id="party-orders" class="py-16 sm:py-24 bg-peach border-y border-warmborder">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-5">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amberlight text-espresso text-xs font-extrabold uppercase tracking-wider mb-4">
+            🎉 Flat 15% Bulk Discount
+          </span>
+          <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-espresso leading-tight">
+            Party &amp; Bulk <span class="text-flame italic">Catering</span>
+          </h2>
+          <p class="text-sm sm:text-base text-taupe mt-4 leading-relaxed">
+            Hosting a house party in Model Town, a college fest in GTB Nagar, or a corporate lunch in Azadpur? Slide to pick your guest count and get an instant custom quote on WhatsApp.
+          </p>
+          <ul class="mt-6 space-y-3 text-sm font-semibold text-espresso">
+            <li class="flex items-center gap-2.5"><span class="text-herb font-bold">✓</span> Hot-box sealed delivery across North Delhi</li>
+            <li class="flex items-center gap-2.5"><span class="text-herb font-bold">✓</span> Pure Veg &amp; Veg + Non-Veg Mixed spreads</li>
+            <li class="flex items-center gap-2.5"><span class="text-herb font-bold">✓</span> Automatic 15% Bulk Discount included</li>
+          </ul>
+        </div>
+
+        <!-- Right Interactive Estimator Card -->
+        <div class="lg:col-span-7 p-6 sm:p-8 rounded-3xl bg-white border border-warmborder shadow-elevated">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+            <h3 class="font-display text-2xl font-bold text-espresso">Instant Catering Estimator</h3>
+            <span class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-herb text-xs font-bold">
+              15% Bulk Discount Applied
+            </span>
+          </div>
+
+          <!-- Veg vs Mixed Toggle -->
+          <div class="mb-7">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-taupe mb-3">1. Choose Spread Type</p>
+            <div class="grid grid-cols-2 gap-3">
+              <button
+                id="cater-veg-btn"
+                type="button"
+                class="p-4 rounded-2xl border-2 border-flame bg-peach/70 text-left transition-all"
+              >
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="fssai-veg"></span>
+                  <span class="text-sm font-extrabold text-espresso">Pure Veg Spread</span>
+                </div>
+                <p class="text-[11px] text-taupe">Starters, Shahi Paneer, Dal Makhani, Noodles, Breads &amp; Dessert</p>
+                <p class="text-xs font-extrabold text-flame mt-2">₹219 / guest</p>
+              </button>
+
+              <button
+                id="cater-mixed-btn"
+                type="button"
+                class="p-4 rounded-2xl border-2 border-warmborder bg-white hover:border-marigold text-left transition-all"
+              >
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="fssai-nonveg"></span>
+                  <span class="text-sm font-extrabold text-espresso">Veg + Non-Veg Mixed</span>
+                </div>
+                <p class="text-[11px] text-taupe">Butter Chicken, Chicken Noodles, Shahi Paneer, Pasta &amp; Breads</p>
+                <p class="text-xs font-extrabold text-flame mt-2">₹279 / guest</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- Guest Count Slider (10 to 100) -->
+          <div class="mb-7">
+            <div class="flex items-center justify-between mb-2">
+              <label for="cater-slider" class="text-xs font-extrabold uppercase tracking-wider text-taupe">2. Guest Count</label>
+              <span id="cater-guest-label" class="font-display text-2xl font-extrabold text-flame">30 Guests</span>
+            </div>
+            <input
+              id="cater-slider"
+              type="range"
+              min="10"
+              max="100"
+              step="5"
+              value="30"
+              class="w-full flame-slider"
+            />
+            <div class="flex justify-between text-[11px] font-semibold text-taupe mt-1.5">
+              <span>10 Guests</span>
+              <span>50 Guests</span>
+              <span>100 Guests</span>
+            </div>
+          </div>
+
+          <!-- Output Box -->
+          <div class="p-5 rounded-2xl bg-ivory border border-warmborder flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-semibold text-taupe">Estimated Total</span>
+                <span id="cater-original" class="text-xs text-taupe line-through">₹6,570</span>
+              </div>
+              <p id="cater-final" class="font-display text-3xl font-extrabold text-espresso mt-0.5">₹5,585</p>
+              <p id="cater-savings" class="text-[11px] font-bold text-herb mt-0.5">You save ₹985 (15% Bulk Discount)</p>
+            </div>
+
+            <button
+              id="cater-quote-btn"
+              type="button"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-flame hover:bg-flamehover text-white text-xs font-extrabold shadow-flame transition-all"
+            >
+              Get Custom WhatsApp Quote
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. VERIFIED 4.6★ CUSTOMER REVIEWS
+       ========================================================= -->
+  <section id="reviews" class="py-16 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-flame">Verified Customer Love</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-espresso mt-1.5">
+            Rated <span class="text-marigold">4.6 ★</span> from 600+ Google Reviews
+          </h2>
+        </div>
+
+        <div class="inline-flex items-center gap-3 px-5 py-3 rounded-2xl bg-white border border-warmborder shadow-soft self-start md:self-auto">
+          <div class="text-marigold text-lg leading-none">★★★★★</div>
+          <div class="text-xs">
+            <p class="font-extrabold text-espresso">Google Verified</p>
+            <p class="text-taupe">600+ North Delhi Foodies</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="p-6 sm:p-7 rounded-3xl bg-white border border-warmborder shadow-soft flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-marigold text-base">★★★★★</span>
+              <span class="px-2.5 py-1 rounded-full bg-peach text-flame text-[11px] font-bold">Honey Chilli Potato</span>
+            </div>
+            <p class="text-sm text-taupe leading-relaxed">
+              “Ordered Crispy Honey Chilli Potato and Hakka Noodles at 1:15 AM in Model Town. Arrived piping hot and super crunchy in 22 minutes — easily the best late-night kitchen in North Delhi!”
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-warmborder flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-flame/15 text-flame font-extrabold text-sm flex items-center justify-center">RM</div>
+            <div>
+              <p class="text-sm font-bold text-espresso">Rohan Malhotra</p>
+              <p class="text-xs text-taupe">Model Town • Late-Night Order</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="p-6 sm:p-7 rounded-3xl bg-white border border-warmborder shadow-soft flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-marigold text-base">★★★★★</span>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-herb text-[11px] font-bold">Maharaja Deluxe Thali</span>
+            </div>
+            <p class="text-sm text-taupe leading-relaxed">
+              “The Maharaja Deluxe Veg Thali is an absolute feast! Creamy Dal Makhani, rich Shahi Paneer, soft butter naan, and warm gulab jamun. Ordering direct saves 10% every single time.”
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-warmborder flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-herb/15 text-herb font-extrabold text-sm flex items-center justify-center">SK</div>
+            <div>
+              <p class="text-sm font-bold text-espresso">Simran Kaur</p>
+              <p class="text-xs text-taupe">Shalimar Bagh • Regular Customer</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="p-6 sm:p-7 rounded-3xl bg-white border border-warmborder shadow-soft flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-marigold text-base">★★★★★</span>
+              <span class="px-2.5 py-1 rounded-full bg-amberlight text-espresso text-[11px] font-bold">Baked Penne Pasta</span>
+            </div>
+            <p class="text-sm text-taupe leading-relaxed">
+              “Creamy Makhani Baked Penne Pasta and Belgian Chocolate Cold Coffee are our weekend ritual in GTB Nagar. Rich cheese pull, neat spill-proof packaging, and super fast dispatch!”
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-warmborder flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-marigold/20 text-espresso font-extrabold text-sm flex items-center justify-center">AV</div>
+            <div>
+              <p class="text-sm font-bold text-espresso">Aditya Verma</p>
+              <p class="text-xs text-taupe">GTB Nagar • Direct WhatsApp Order</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       7. AZADPUR KITCHEN HUB & NORTH DELHI EXPRESS COVERAGE
+       ========================================================= -->
+  <section id="location" class="py-16 sm:py-24 bg-peach/70 border-t border-warmborder">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <!-- Left: Address Card -->
+        <div class="lg:col-span-6 p-7 sm:p-9 rounded-3xl bg-white border border-warmborder shadow-soft flex flex-col justify-between">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-peach text-flame text-xs font-extrabold uppercase tracking-wider">
+              Delivery &amp; Self-Pickup Cloud Kitchen
+            </span>
+
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-espresso mt-4">
+              Azadpur Central <span class="text-flame italic">Kitchen</span>
+            </h2>
+
+            <div class="mt-6 space-y-4">
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-peach text-flame flex items-center justify-center shrink-0 font-bold">
+                  📍
+                </div>
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-wider text-taupe">Kitchen &amp; Pickup Address</p>
+                  <p class="text-sm sm:text-base font-bold text-espresso mt-0.5 leading-relaxed">
+                    GT Karnal Rd, Dilkhush Bagh Industrial Area, Azadpur, New Delhi, Delhi 110033
+                  </p>
+                  <button
+                    id="copy-address-btn"
+                    type="button"
+                    class="mt-1.5 inline-flex items-center gap-1.5 text-xs font-extrabold text-flame hover:underline"
+                  >
+                    Copy Address
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-herb flex items-center justify-center shrink-0 font-bold">
+                  🕒
+                </div>
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-wider text-taupe">Operating Hours</p>
+                  <p class="text-sm sm:text-base font-bold text-espresso mt-0.5">
+                    Open Daily · 8:00 AM – 2:00 AM (All-Day &amp; Late-Night)
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8 flex flex-col sm:flex-row gap-3">
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=HELLO+MEAL+GT+Karnal+Rd+Dilkhush+Bagh+Industrial+Area+Azadpur+New+Delhi+110033"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-flame hover:bg-flamehover text-white text-xs font-extrabold shadow-flame transition-all"
+            >
+              Open in Google Maps
+            </a>
+            <button
+              type="button"
+              data-open-contact="Hi HELLO MEAL! I have a question about delivery or self-pickup."
+              class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-ivory hover:bg-peach border border-warmborder hover:border-flame text-espresso text-xs font-extrabold transition-all"
+            >
+              Call / WhatsApp Kitchen
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Clickable North Delhi Delivery Zones -->
+        <div class="lg:col-span-6 p-7 sm:p-9 rounded-3xl bg-white border border-warmborder shadow-soft flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <p class="text-xs font-extrabold uppercase tracking-wider text-flame">North Delhi Express Coverage</p>
+                <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-espresso mt-0.5">Fast Delivery Zones</h3>
+              </div>
+              <div class="w-11 h-11 rounded-2xl bg-amberlight text-marigold flex items-center justify-center text-xl">
+                🛵
+              </div>
+            </div>
+
+            <p class="text-xs sm:text-sm text-taupe mb-4">
+              Tap your neighborhood to see dispatch ETA and pre-select it for your order:
+            </p>
+
+            <div id="zone-pills" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <!-- Populated by JS -->
+            </div>
+
+            <div class="mt-4 p-4 rounded-2xl bg-ivory border border-warmborder flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <p id="zone-detail-title" class="text-sm font-extrabold text-espresso">Azadpur · 15–20m dispatch</p>
+                <p id="zone-detail-sub" class="text-xs text-taupe mt-0.5">Free delivery on orders ₹299+ (otherwise ₹30).</p>
+              </div>
+              <button
+                id="zone-apply-btn"
+                type="button"
+                class="px-4 py-2 rounded-full bg-flame hover:bg-flamehover text-white text-xs font-extrabold shrink-0 transition-all"
+              >
+                Set Delivery Area
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-warmborder flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-taupe">
+            <span>🚚 Free Delivery ₹299+</span>
+            <span class="text-herb">🛍️ Self-Pickup Ready in 15 min</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FOOTER (pb-28 so floating cart bar never overlaps)
+       ========================================================= -->
+  <footer class="bg-white border-t border-warmborder pt-12 pb-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="text-center md:text-left">
+          <p class="font-display text-2xl font-extrabold text-espresso">HELLO MEAL</p>
+          <p class="text-xs text-taupe mt-1">
+            GT Karnal Rd, Dilkhush Bagh Industrial Area, Azadpur, New Delhi 110033 · Open 8:00 AM – 2:00 AM
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-5 text-xs font-bold text-taupe">
+          <a href="#menu" class="hover:text-flame transition-colors">Menu</a>
+          <a href="#party-orders" class="hover:text-flame transition-colors">Party Orders</a>
+          <a href="#reviews" class="hover:text-flame transition-colors">Reviews</a>
+          <a href="#location" class="hover:text-flame transition-colors">Location</a>
+        </div>
+
+        <button
+          type="button"
+          data-open-contact="Hi HELLO MEAL! I would like to connect with the kitchen."
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-peach hover:bg-flame hover:text-white border border-warmborder text-xs font-extrabold text-espresso transition-all"
+        >
+          Call / WhatsApp +91 88511 64089
+        </button>
+      </div>
+
+      <div class="border-t border-warmborder my-7"></div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-taupe">
+        <p>© <span id="footer-year"></span> HELLO MEAL. All rights reserved.</p>
+        <span class="inline-flex items-center gap-1.5 font-bold text-herb">
+          ✓ FSSAI Certified • 100% Hygienic Cloud Kitchen
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       TOAST NOTIFICATION
+       ========================================================= -->
+  <div id="toast-notification" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-[75] hidden px-5 py-3 rounded-full bg-espresso text-white text-xs font-bold shadow-elevated whitespace-nowrap">
+    <span id="toast-message">Added to cart!</span>
+  </div>
+
+  <!-- =========================================================
+       8. FLOATING BOTTOM CART BAR
+       ========================================================= -->
+  <div id="floating-cart-bar" class="fixed bottom-5 inset-x-4 sm:inset-x-auto sm:right-6 z-40 hidden">
+    <button
+      id="floating-cart-btn"
+      type="button"
+      class="w-full sm:w-auto flex items-center justify-between sm:justify-center gap-5 px-6 py-4 rounded-full bg-flame hover:bg-flamehover text-white shadow-flame transition-all hover:-translate-y-0.5"
+    >
+      <div class="flex items-center gap-2.5">
+        <span id="floating-cart-count" class="text-xs sm:text-sm font-extrabold">0 Items</span>
+        <span class="opacity-50">|</span>
+        <span id="floating-cart-total" class="text-sm sm:text-base font-extrabold">₹0</span>
+      </div>
+      <span class="text-xs font-extrabold uppercase tracking-wider bg-white/20 px-3 py-1.5 rounded-full">
+        CHECKOUT &gt;
+      </span>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       SLIDE-OVER CART & WHATSAPP CHECKOUT DRAWER
+       ========================================================= -->
+  <div id="cart-backdrop" class="fixed inset-0 bg-espresso/40 backdrop-blur-sm z-50 hidden"></div>
+
+  <aside
+    id="cart-drawer"
+    class="fixed top-0 right-0 h-full w-full max-w-md bg-ivory border-l border-warmborder shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col"
+  >
+    <!-- Drawer Header -->
+    <div class="px-6 py-5 bg-white border-b border-warmborder flex items-center justify-between">
+      <div>
+        <h3 class="font-display text-2xl font-extrabold text-espresso">Your Order</h3>
+        <p class="text-xs font-bold text-herb">🎉 10% Direct Order Discount Active</p>
+      </div>
+      <button
+        id="close-cart-btn"
+        type="button"
+        class="p-2 rounded-xl bg-ivory border border-warmborder text-taupe hover:text-flame transition-colors"
+        aria-label="Close Cart"
+      >
+        ✕
+      </button>
+    </div>
+
+    <!-- Scrollable Drawer Body -->
+    <div class="flex-1 overflow-y-auto px-6 py-5 space-y-5">
+      <!-- Delivery vs Self-Pickup Toggle -->
+      <div class="grid grid-cols-2 p-1 rounded-2xl bg-peach border border-warmborder">
+        <button
+          id="mode-delivery-btn"
+          type="button"
+          class="py-2.5 rounded-xl text-xs font-extrabold transition-all bg-flame text-white shadow-sm"
+        >
+          🚚 Delivery
+        </button>
+        <button
+          id="mode-pickup-btn"
+          type="button"
+          class="py-2.5 rounded-xl text-xs font-bold text-taupe hover:text-espresso transition-all"
+        >
+          🛍️ Self-Pickup
+        </button>
+      </div>
+
+      <!-- Free Delivery Progress Bar (₹299 threshold) -->
+      <div id="free-delivery-box" class="hidden p-3.5 rounded-2xl bg-white border border-warmborder">
+        <div class="flex items-center justify-between text-xs font-bold mb-2">
+          <span id="free-delivery-text" class="text-espresso">Add ₹299 more for FREE Delivery</span>
+          <span id="free-delivery-pct" class="text-flame">0%</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-peach overflow-hidden">
+          <div id="free-delivery-bar" class="h-full bg-flame rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Cart Items -->
+      <div id="cart-items-container" class="space-y-3"></div>
+
+      <!-- Itemized Bill Breakdown -->
+      <div id="cart-bill-box" class="hidden p-4 rounded-2xl bg-white border border-warmborder space-y-2.5 text-sm shadow-sm">
+        <div class="flex justify-between text-taupe font-medium">
+          <span>Subtotal</span>
+          <span id="bill-subtotal" class="text-espresso font-bold">₹0</span>
+        </div>
+        <div class="flex justify-between text-herb font-bold">
+          <span>10% Direct Discount</span>
+          <span id="bill-discount">-₹0</span>
+        </div>
+        <div class="flex justify-between text-taupe font-medium">
+          <span id="bill-delivery-label">Delivery Fee</span>
+          <span id="bill-delivery" class="text-espresso font-bold">₹0</span>
+        </div>
+        <div class="border-t border-warmborder pt-2.5 flex justify-between items-center">
+          <span class="font-extrabold text-espresso">Grand Total</span>
+          <span id="bill-grand-total" class="font-display text-2xl font-extrabold text-flame">₹0</span>
+        </div>
+      </div>
+
+      <!-- Customer Details Form -->
+      <form id="checkout-form" class="hidden space-y-4 pb-6" novalidate>
+        <h4 class="text-xs font-extrabold uppercase tracking-wider text-taupe pt-1">Customer Details</h4>
+
+        <div id="checkout-error" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-xs font-bold text-red-600"></div>
+
+        <div>
+          <label for="cust-name" class="block text-xs font-bold text-espresso mb-1">Full Name *</label>
+          <input
+            id="cust-name"
+            type="text"
+            placeholder="e.g., Rahul Sharma"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-warmborder focus:border-flame focus:outline-none text-sm text-espresso"
+          />
+        </div>
+
+        <div>
+          <label for="cust-phone" class="block text-xs font-bold text-espresso mb-1">Phone / WhatsApp Number *</label>
+          <input
+            id="cust-phone"
+            type="tel"
+            placeholder="10-digit mobile number"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-warmborder focus:border-flame focus:outline-none text-sm text-espresso"
+          />
+        </div>
+
+        <div id="delivery-fields" class="space-y-4">
+          <div>
+            <label for="cust-locality" class="block text-xs font-bold text-espresso mb-1">Delivery Area</label>
+            <select
+              id="cust-locality"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-warmborder focus:border-flame focus:outline-none text-sm text-espresso"
+            >
+              <option value="Azadpur">Azadpur (15–20m)</option>
+              <option value="Adarsh Nagar">Adarsh Nagar (15–20m)</option>
+              <option value="Model Town">Model Town (18–25m)</option>
+              <option value="Ashok Vihar">Ashok Vihar (20–28m)</option>
+              <option value="Shalimar Bagh">Shalimar Bagh (22–30m)</option>
+              <option value="GTB Nagar">GTB Nagar (20–25m)</option>
+              <option value="Mukherjee Nagar">Mukherjee Nagar (22–28m)</option>
+              <option value="Civil Lines">Civil Lines (25–35m)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="cust-address" class="block text-xs font-bold text-espresso mb-1">Complete Address &amp; Landmark *</label>
+            <textarea
+              id="cust-address"
+              rows="2"
+              placeholder="House No, Floor, Block, Landmark..."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-warmborder focus:border-flame focus:outline-none text-sm text-espresso"
+            ></textarea>
+          </div>
+        </div>
+
+        <div>
+          <label for="cust-notes" class="block text-xs font-bold text-espresso mb-1">Cooking Note (Optional)</label>
+          <input
+            id="cust-notes"
+            type="text"
+            placeholder="e.g., Less spicy, extra mint chutney"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-warmborder focus:border-flame focus:outline-none text-sm text-espresso"
+          />
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-4 rounded-full bg-flame hover:bg-flamehover text-white text-xs font-extrabold uppercase tracking-wider shadow-flame transition-all"
+        >
+          Confirm &amp; Generate Order Ticket
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       9. TACTILE CONTACT KITCHEN MODAL
+       ========================================================= -->
+  <div id="contact-modal" class="fixed inset-0 z-[65] hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-espresso/50 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-t-3xl sm:rounded-3xl bg-white border border-warmborder p-6 sm:p-7 shadow-2xl relative max-h-[92vh] overflow-y-auto">
+      <button
+        id="close-contact-btn"
+        type="button"
+        class="absolute top-5 right-5 p-2 rounded-xl bg-ivory border border-warmborder text-taupe hover:text-flame"
+        aria-label="Close Contact Modal"
+      >
+        ✕
+      </button>
+
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-11 h-11 rounded-2xl bg-peach border border-warmborder flex items-center justify-center text-flame text-xl shrink-0">
+          📞
+        </div>
+        <div>
+          <h3 class="font-display text-2xl font-extrabold text-espresso leading-tight">Contact Kitchen</h3>
+          <p class="text-xs font-semibold text-taupe">HELLO MEAL • Azadpur (8:00 AM – 2:00 AM)</p>
+        </div>
+      </div>
+
+      <!-- Phone Number + 1-Tap Copy -->
+      <div class="p-4 rounded-2xl bg-ivory border border-warmborder flex items-center justify-between gap-3 mb-4">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-taupe">Kitchen Hotline &amp; WhatsApp</p>
+          <p class="font-display text-xl font-extrabold text-espresso mt-0.5">+91 88511 64089</p>
+        </div>
+        <button
+          id="copy-number-btn"
+          type="button"
+          class="px-3.5 py-2 rounded-full bg-white hover:bg-peach border border-warmborder text-xs font-extrabold text-flame transition-all shrink-0"
+        >
+          Copy Number
+        </button>
+      </div>
+
+      <!-- Quick Message Presets -->
+      <div class="mb-3">
+        <p class="text-xs font-extrabold uppercase tracking-wider text-taupe mb-2">Quick Message Presets</p>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" data-preset="Hi HELLO MEAL! I'd like to place a direct order." class="preset-btn px-3 py-1.5 rounded-full bg-peach hover:bg-flame hover:text-white text-[11px] font-bold text-espresso transition-colors">
+            Direct Order
+          </button>
+          <button type="button" data-preset="Hi HELLO MEAL! I'd like to order for Self-Pickup at Azadpur." class="preset-btn px-3 py-1.5 rounded-full bg-peach hover:bg-flame hover:text-white text-[11px] font-bold text-espresso transition-colors">
+            Self-Pickup Timing
+          </button>
+          <button type="button" data-preset="Hi HELLO MEAL! I have a Party / Bulk catering inquiry." class="preset-btn px-3 py-1.5 rounded-full bg-peach hover:bg-flame hover:text-white text-[11px] font-bold text-espresso transition-colors">
+            Party / Bulk Quote
+          </button>
+          <button type="button" data-preset="Hi HELLO MEAL! Please share my live delivery status." class="preset-btn px-3 py-1.5 rounded-full bg-peach hover:bg-flame hover:text-white text-[11px] font-bold text-espresso transition-colors">
+            Track Delivery
+          </button>
+        </div>
+      </div>
+
+      <!-- Editable WhatsApp Message -->
+      <div class="mb-4">
+        <label for="modal-wa-message" class="block text-xs font-bold text-espresso mb-1">Your WhatsApp Message</label>
+        <textarea
+          id="modal-wa-message"
+          rows="3"
+          class="w-full p-3 rounded-2xl bg-ivory border border-warmborder focus:border-flame focus:outline-none text-xs text-espresso leading-relaxed"
+        >Hi HELLO MEAL! I would like to place a direct order.</textarea>
+      </div>
+
+      <!-- Direct Anchor Links -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <a
+          href="tel:+918851164089"
+          class="inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-full bg-flame hover:bg-flamehover text-white text-xs font-extrabold uppercase tracking-wider shadow-flame transition-all"
+        >
+          Call Kitchen Now
+        </a>
+        <a
+          id="modal-wa-link"
+          href="https://wa.me/918851164089?text=Hi%20HELLO%20MEAL!"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-full bg-whatsapp hover:bg-[#1ebe5d] text-white text-xs font-extrabold uppercase tracking-wider shadow-soft transition-all"
+        >
+          Chat on WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ORDER CONFIRMATION TICKET MODAL
+       ========================================================= -->
+  <div id="order-modal" class="fixed inset-0 z-[65] hidden items-center justify-center p-4 bg-espresso/50 backdrop-blur-sm">
+    <div class="w-full max-w-lg rounded-3xl bg-white border border-warmborder p-6 sm:p-8 shadow-2xl relative max-h-[92vh] overflow-y-auto">
+      <button
+        id="close-order-modal-btn"
+        type="button"
+        class="absolute top-5 right-5 p-2 rounded-xl bg-ivory border border-warmborder text-taupe hover:text-flame"
+        aria-label="Close Order Ticket"
+      >
+        ✕
+      </button>
+
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-2xl shrink-0">
+          🎉
+        </div>
+        <div>
+          <h3 class="font-display text-2xl font-extrabold text-espresso">Order Ticket Ready!</h3>
+          <p id="order-id-label" class="text-xs font-bold text-flame">Order ID: #HM-0000</p>
+        </div>
+      </div>
+
+      <pre
+        id="order-ticket-preview"
+        class="p-4 rounded-2xl bg-ivory border border-warmborder text-xs text-espresso font-mono whitespace-pre-wrap max-h-56 overflow-y-auto leading-relaxed"
+      ></pre>
+
+      <div class="mt-5 flex flex-col gap-2.5">
+        <a
+          id="confirm-wa-btn"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-full bg-whatsapp hover:bg-[#1ebe5d] text-white text-xs font-extrabold uppercase tracking-wider shadow-soft transition-all"
+        >
+          Send Order on WhatsApp
+        </a>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <a
+            href="tel:+918851164089"
+            class="inline-flex items-center justify-center gap-2 py-3 rounded-full bg-flame hover:bg-flamehover text-white text-xs font-extrabold uppercase tracking-wider shadow-flame"
+          >
+            Call Kitchen to Confirm
+          </a>
+          <button
+            id="copy-order-btn"
+            type="button"
+            class="px-5 py-3 rounded-full bg-peach hover:bg-amberlight border border-warmborder text-xs font-extrabold text-espresso"
+          >
+            Copy Order Message
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       CLEAN, ZERO-ERROR JAVASCRIPT APPLICATION ENGINE
+       ========================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Fallback SVG data URI for any food image that fails to load
+      const FALLBACK_IMG =
+        "data:image/svg+xml;charset=UTF-8," +
+        encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">' +
+            '<rect width="600" height="400" fill="#FFF3E8"/>' +
+            '<circle cx="300" cy="185" r="72" fill="#FDE4CF"/>' +
+            '<text x="300" y="205" font-size="64" text-anchor="middle">🍽️</text>' +
+            '<text x="300" y="305" font-family="sans-serif" font-size="22" font-weight="700" fill="#E8451E" text-anchor="middle">HELLO MEAL</text>' +
+          '</svg>'
+        );
+
+      const KITCHEN = {
+        phoneDisplay: '+91 88511 64089',
+        phoneRaw: '918851164089',
+        address: 'GT Karnal Rd, Dilkhush Bagh Industrial Area, Azadpur, New Delhi, Delhi 110033',
+      };
+
+      const CATEGORIES = ['All', 'Royal Thalis', 'Indo-Chinese', 'Pastas & Fries', 'Breads & Shakes'];
+
+      // ALL 18 SIGNATURE DISHES
+      const MENU_ITEMS = [
+        {
+          id: 1,
+          name: 'Maharaja Deluxe Veg Thali',
+          category: 'Royal Thalis',
+          isVeg: true,
+          price: 249,
+          bestseller: true,
+          desc: 'Shahi paneer, dal makhani, seasonal sabzi, jeera rice, 2 butter naan, raita & gulab jamun.',
+          img: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=700&q=80',
+        },
+        {
+          id: 2,
+          name: 'Shahi Paneer & Dal Makhani Thali',
+          category: 'Royal Thalis',
+          isVeg: true,
+          price: 219,
+          bestseller: false,
+          desc: 'Slow-simmered velvety dal makhani paired with rich cashew-tomato shahi paneer & 3 tawa rotis.',
+          img: 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=700&q=80',
+        },
+        {
+          id: 3,
+          name: 'Punjabi Butter Chicken Thali',
+          category: 'Royal Thalis',
+          isVeg: false,
+          price: 289,
+          bestseller: true,
+          desc: 'Tandoori chicken simmered in smoky makhani gravy with dal, jeera rice & 2 butter naan.',
+          img: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=700&q=80',
+        },
+        {
+          id: 4,
+          name: 'Home-Style Rajma Chawal Bowl',
+          category: 'Royal Thalis',
+          isVeg: true,
+          price: 159,
+          bestseller: false,
+          desc: 'Slow-cooked Jammu rajma in spiced onion-tomato masala served over steamed basmati rice.',
+          img: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=700&q=80',
+        },
+        {
+          id: 5,
+          name: 'Amritsari Chole & Kulcha Platter',
+          category: 'Royal Thalis',
+          isVeg: true,
+          price: 179,
+          bestseller: false,
+          desc: 'Tangy pindi chole with two crisp butter-brushed stuffed kulchas, pickled onions & mint chutney.',
+          img: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=700&q=80',
+        },
+        {
+          id: 6,
+          name: 'Crispy Honey Chilli Potato',
+          category: 'Indo-Chinese',
+          isVeg: true,
+          price: 169,
+          bestseller: true,
+          desc: 'Golden-fried potato fingers tossed in glossy sesame, chilli garlic & wild honey glaze.',
+          img: 'https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=700&q=80',
+        },
+        {
+          id: 7,
+          name: 'Street-Style Veg Hakka Noodles',
+          category: 'Indo-Chinese',
+          isVeg: true,
+          price: 159,
+          bestseller: false,
+          desc: 'High-flame wok-tossed noodles with crunchy bell peppers, cabbage, spring onions & soy-garlic.',
+          img: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=700&q=80',
+        },
+        {
+          id: 8,
+          name: 'Chilli Paneer Dry / Gravy',
+          category: 'Indo-Chinese',
+          isVeg: true,
+          price: 219,
+          bestseller: false,
+          desc: 'Soft malai paneer cubes tossed with diced capsicum, onions, green chillies & tangy wok sauce.',
+          img: 'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=700&q=80',
+        },
+        {
+          id: 9,
+          name: 'Veg Manchurian & Fried Rice Combo',
+          category: 'Indo-Chinese',
+          isVeg: true,
+          price: 229,
+          bestseller: false,
+          desc: 'Six crispy vegetable dumplings in garlicky brown gravy served alongside aromatic wok fried rice.',
+          img: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=700&q=80',
+        },
+        {
+          id: 10,
+          name: 'Spicy Chicken Chilli Garlic Noodles',
+          category: 'Indo-Chinese',
+          isVeg: false,
+          price: 209,
+          bestseller: false,
+          desc: 'Fiery roasted-garlic noodles loaded with juicy tender chicken strips and crunchy veggies.',
+          img: 'https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=700&q=80',
+        },
+        {
+          id: 11,
+          name: 'Crispy Chicken Cutlet & Dip Box',
+          category: 'Indo-Chinese',
+          isVeg: false,
+          price: 249,
+          bestseller: false,
+          desc: 'Crumb-fried spiced chicken cutlets served hot with creamy house mayo & tangy chilli dip.',
+          img: 'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=700&q=80',
+        },
+        {
+          id: 12,
+          name: 'Creamy Makhani Baked Penne Pasta',
+          category: 'Pastas & Fries',
+          isVeg: true,
+          price: 199,
+          bestseller: true,
+          desc: 'Penne tossed in rich pink tandoori-tomato cream sauce, topped with olives & bubbling mozzarella.',
+          img: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=700&q=80',
+        },
+        {
+          id: 13,
+          name: 'White Sauce Alfredo Penne Pasta',
+          category: 'Pastas & Fries',
+          isVeg: true,
+          price: 189,
+          bestseller: false,
+          desc: 'Silky parmesan-garlic cream sauce with exotic veggies, sweet corn, oregano & chilli flakes.',
+          img: 'https://images.unsplash.com/photo-1645112411341-6c4fd023714a?auto=format&fit=crop&w=700&q=80',
+        },
+        {
+          id: 14,
+          name: 'Cheesy Peri-Peri Loaded Fries',
+          category: 'Pastas & Fries',
+          isVeg: true,
+          price: 149,
+          bestseller: false,
+          desc: 'Crisp skin-on fries dusted in fiery peri-peri spice and drizzled with molten cheddar cheese.',
+          img: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=80',
+        },
+        {
+          id: 15,
+          name: 'Smoky BBQ Chicken Penne Pasta',
+          category: 'Pastas & Fries',
+          isVeg: false,
+          price: 239,
+          bestseller: false,
+          desc: 'Grilled herb chicken folded into smoky tomato-cream pasta with herbs and melted cheese.',
+          img: 'https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?auto=format&fit=crop&w=700&q=80',
+        },
+        {
+          id: 16,
+          name: 'Garlic Butter Naan (2 Pcs)',
+          category: 'Breads & Shakes',
+          isVeg: true,
+          price: 89,
+          bestseller: false,
+          desc: 'Clay-oven tandoori naan brushed generously with roasted garlic butter & fresh coriander.',
+          img: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=80',
+        },
+        {
+          id: 17,
+          name: 'Flaky Lachha Paratha (2 Pcs)',
+          category: 'Breads & Shakes',
+          isVeg: true,
+          price: 79,
+          bestseller: false,
+          desc: 'Crisp multi-layered whole-wheat tandoori parathas finished with desi ghee.',
+          img: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=700&q=80',
+        },
+        {
+          id: 18,
+          name: 'Belgian Chocolate Cold Coffee',
+          category: 'Breads & Shakes',
+          isVeg: true,
+          price: 129,
+          bestseller: true,
+          desc: 'Thick café-style chilled espresso blended with Belgian cocoa and creamy vanilla ice cream.',
+          img: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=700&q=80',
+        },
+      ];
+
+      const ZONES = [
+        { name: 'Azadpur', eta: '15–20m' },
+        { name: 'Adarsh Nagar', eta: '15–20m' },
+        { name: 'Model Town', eta: '18–25m' },
+        { name: 'Ashok Vihar', eta: '20–28m' },
+        { name: 'Shalimar Bagh', eta: '22–30m' },
+        { name: 'GTB Nagar', eta: '20–25m' },
+        { name: 'Mukherjee Nagar', eta: '22–28m' },
+        { name: 'Civil Lines', eta: '25–35m' },
+      ];
+
+      // Application State
+      let activeCategory = 'All';
+      let searchQuery = '';
+      let vegOnly = false;
+      let orderMode = 'delivery'; // 'delivery' | 'pickup'
+      let cart = {}; // { [id: number]: qty }
+      let caterType = 'veg'; // 'veg' | 'mixed'
+      let selectedZone = ZONES[0];
+      let lastTicketText = '';
+      let toastTimer = null;
+
+      // Utility: Toast Notification
+      function showToast(msg) {
+        const el = document.getElementById('toast-notification');
+        const txt = document.getElementById('toast-message');
+        if (!el || !txt) return;
+        txt.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+      }
+
+      // Utility: Safe Clipboard Copy (execCommand fallback for iframe/mobile previews)
+      function copyToClipboard(text, successMsg) {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(
+              () => showToast(successMsg),
+              () => fallbackCopy(text, successMsg)
+            );
+          } else {
+            fallbackCopy(text, successMsg);
+          }
+        } catch (err) {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (e) {
+          showToast('Copy failed — please copy manually');
+        }
+        document.body.removeChild(ta);
+      }
+
+      // 1. LIVE IST KITCHEN STATUS (8:00 AM – 2:00 AM)
+      function updateISTStatus() {
+        try {
+          const hourStr = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Asia/Kolkata',
+            hour: '2-digit',
+            hour12: false,
+          }).format(new Date());
+          const hour = parseInt(hourStr, 10);
+          const isOpen = hour >= 8 || hour < 2;
+
+          const text = isOpen ? 'Open Now · Till 2:00 AM' : 'Pre-Order · Opens 8:00 AM';
+          const pillIds = ['ist-status-pill', 'mobile-ist-pill'];
+          const dotIds = ['ist-status-dot', 'mobile-ist-dot'];
+          const txtIds = ['ist-status-text', 'mobile-ist-text'];
+
+          txtIds.forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = text;
+          });
+
+          pillIds.forEach((id) => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            if (isOpen) {
+              el.className = el.className.replace(/bg-amberlight|text-espresso|border-marigold/g, '');
+            } else {
+              el.classList.remove('bg-emerald-50', 'text-herb', 'border-emerald-200');
+              el.classList.add('bg-amberlight', 'text-espresso', 'border-marigold');
+            }
+          });
+
+          dotIds.forEach((id) => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            if (!isOpen) {
+              el.classList.remove('bg-herb');
+              el.classList.add('bg-marigold');
+            }
+          });
+        } catch (e) {
+          // Keep default Open Now label if Intl fails
+        }
+      }
+
+      // 2. RENDER CATEGORY TABS
+      function renderCategoryTabs() {
+        const container = document.getElementById('category-tabs');
+        if (!container) return;
+
+        container.innerHTML = CATEGORIES.map((cat) => {
+          const active = cat === activeCategory;
+          return (
+            '<button type="button" data-cat="' +
+            cat +
+            '" class="cat-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all ' +
+            (active
+              ? 'bg-flame text-white shadow-flame'
+              : 'bg-white text-taupe border border-warmborder hover:border-flame hover:text-espresso') +
+            '">' +
+            cat +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      // 3. RENDER ALL 18 DISHES (IMMEDIATELY ON LOAD)
+      function renderMenu() {
+        const grid = document.getElementById('menu-grid');
+        const empty = document.getElementById('menu-empty');
+        if (!grid || !empty) return;
+
+        const q = searchQuery.trim().toLowerCase();
+
+        const filtered = MENU_ITEMS.filter((item) => {
+          const matchCat = activeCategory === 'All' || item.category === activeCategory;
+          const matchVeg = !vegOnly || item.isVeg;
+          const matchSearch =
+            !q ||
+            item.name.toLowerCase().includes(q) ||
+            item.desc.toLowerCase().includes(q) ||
+            item.category.toLowerCase().includes(q);
+          return matchCat && matchVeg && matchSearch;
+        });
+
+        if (filtered.length === 0) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+
+        empty.classList.add('hidden');
+
+        grid.innerHTML = filtered
+          .map((item) => {
+            const qty = cart[item.id] || 0;
+            const vegClass = item.isVeg ? 'fssai-veg' : 'fssai-nonveg';
+            const badgeHtml = item.bestseller
+              ? '<span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-amberlight text-espresso text-[10px] font-extrabold uppercase tracking-wider shadow-sm">★ Bestseller</span>'
+              : '';
+
+            const actionHtml =
+              qty === 0
+                ? '<button type="button" data-action="add" data-id="' +
+                  item.id +
+                  '" class="px-4 py-2 rounded-full bg-flame hover:bg-flamehover text-white text-xs font-extrabold shadow-sm transition-all">+ Add</button>'
+                : '<div class="inline-flex items-center gap-2.5 px-2.5 py-1.5 rounded-full bg-peach border border-flame text-xs font-extrabold text-espresso">' +
+                  '<button type="button" data-action="dec" data-id="' +
+                  item.id +
+                  '" class="w-5 h-5 flex items-center justify-center text-flame hover:scale-110">−</button>' +
+                  '<span>' +
+                  qty +
+                  '</span>' +
+                  '<button type="button" data-action="inc" data-id="' +
+                  item.id +
+                  '" class="w-5 h-5 flex items-center justify-center text-flame hover:scale-110">+</button>' +
+                  '</div>';
+
+            return (
+              '<article class="rounded-3xl bg-white border border-warmborder shadow-soft hover:shadow-elevated transition-all overflow-hidden flex flex-col">' +
+              '<div class="relative aspect-[16/10] bg-peach overflow-hidden">' +
+              '<img src="' +
+              item.img +
+              '" alt="' +
+              item.name +
+              '" loading="lazy" class="dish-img w-full h-full object-cover hover:scale-105 transition-transform duration-500" />' +
+              '<span class="absolute top-3 left-3 ' +
+              vegClass +
+              ' shadow-sm" title="' +
+              (item.isVeg ? 'Veg' : 'Non-Veg') +
+              '"></span>' +
+              badgeHtml +
+              '</div>' +
+              '<div class="p-5 flex-1 flex flex-col justify-between">' +
+              '<div>' +
+              '<p class="text-[11px] font-extrabold uppercase tracking-wider text-flame">' +
+              item.category +
+              '</p>' +
+              '<h3 class="font-display text-xl font-bold text-espresso mt-1 leading-snug">' +
+              item.name +
+              '</h3>' +
+              '<p class="text-xs sm:text-sm text-taupe mt-1.5 leading-relaxed">' +
+              item.desc +
+              '</p>' +
+              '</div>' +
+              '<div class="mt-5 pt-4 border-t border-warmborder flex items-center justify-between gap-3">' +
+              '<span class="font-display text-2xl font-extrabold text-espresso">₹' +
+              item.price +
+              '</span>' +
+              actionHtml +
+              '</div>' +
+              '</div>' +
+              '</article>'
+            );
+          })
+          .join('');
+
+        // Attach reliable fallback to all dish images
+        grid.querySelectorAll('img.dish-img').forEach((img) => {
+          img.addEventListener('error', function () {
+            if (this.src !== FALLBACK_IMG) this.src = FALLBACK_IMG;
+          });
+        });
+      }
+
+      // 4. CART ENGINE
+      function addToCart(id) {
+        cart[id] = (cart[id] || 0) + 1;
+        const item = MENU_ITEMS.find((m) => m.id === id);
+        if (item) showToast('Added "' + item.name + '" to cart');
+
+        const badge = document.getElementById('nav-cart-count');
+        if (badge) {
+          badge.classList.remove('pop-animate');
+          void badge.offsetWidth;
+          badge.classList.add('pop-animate');
+        }
+        syncCartUI();
+      }
+
+      function updateQty(id, delta) {
+        const next = (cart[id] || 0) + delta;
+        if (next <= 0) delete cart[id];
+        else cart[id] = next;
+        syncCartUI();
+      }
+
+      function getCartTotals() {
+        let count = 0;
+        let subtotal = 0;
+        const items = [];
+
+        Object.keys(cart).forEach((key) => {
+          const id = parseInt(key, 10);
+          const qty = cart[id];
+          const item = MENU_ITEMS.find((m) => m.id === id);
+          if (item && qty > 0) {
+            count += qty;
+            subtotal += item.price * qty;
+            items.push({
+              id: item.id,
+              name: item.name,
+              isVeg: item.isVeg,
+              price: item.price,
+              qty: qty,
+              lineTotal: item.price * qty,
+            });
+          }
+        });
+
+        const discount = Math.round(subtotal * 0.1);
+        const afterDiscount = subtotal - discount;
+        let deliveryFee = 0;
+        if (count > 0 && orderMode === 'delivery') {
+          deliveryFee = subtotal >= 299 ? 0 : 30;
+        }
+        const grandTotal = afterDiscount + deliveryFee;
+
+        return { count, subtotal, discount, deliveryFee, grandTotal, items };
+      }
+
+      function syncCartUI() {
+        renderMenu();
+        renderCartDrawer();
+        const totals = getCartTotals();
+
+        document.getElementById('nav-cart-count').textContent = totals.count;
+        document.getElementById('nav-cart-total').textContent = '₹' + totals.grandTotal;
+
+        const floatingBar = document.getElementById('floating-cart-bar');
+        if (totals.count > 0) {
+          floatingBar.classList.remove('hidden');
+          document.getElementById('floating-cart-count').textContent =
+            totals.count + (totals.count === 1 ? ' Item' : ' Items');
+          document.getElementById('floating-cart-total').textContent = '₹' + totals.grandTotal;
+        } else {
+          floatingBar.classList.add('hidden');
+        }
+      }
+
+      function setOrderMode(mode) {
+        orderMode = mode;
+        const delBtn = document.getElementById('mode-delivery-btn');
+        const pickBtn = document.getElementById('mode-pickup-btn');
+        const delFields = document.getElementById('delivery-fields');
+
+        if (mode === 'delivery') {
+          delBtn.className = 'py-2.5 rounded-xl text-xs font-extrabold transition-all bg-flame text-white shadow-sm';
+          pickBtn.className = 'py-2.5 rounded-xl text-xs font-bold text-taupe hover:text-espresso transition-all';
+          delFields.classList.remove('hidden');
+        } else {
+          pickBtn.className = 'py-2.5 rounded-xl text-xs font-extrabold transition-all bg-flame text-white shadow-sm';
+          delBtn.className = 'py-2.5 rounded-xl text-xs font-bold text-taupe hover:text-espresso transition-all';
+          delFields.classList.add('hidden');
+        }
+        syncCartUI();
+      }
+
+      function renderCartDrawer() {
+        const container = document.getElementById('cart-items-container');
+        const billBox = document.getElementById('cart-bill-box');
+        const form = document.getElementById('checkout-form');
+        const freeBox = document.getElementById('free-delivery-box');
+        const totals = getCartTotals();
+
+        if (totals.count === 0) {
+          container.innerHTML =
+            '<div class="text-center py-12 px-4 rounded-3xl bg-white border border-warmborder">' +
+            '<p class="text-3xl mb-2">🛍️</p>' +
+            '<p class="font-display text-2xl font-bold text-espresso">Your cart is empty</p>' +
+            '<p class="text-xs text-taupe mt-1">Add dishes from our menu to unlock 10% direct savings.</p>' +
+            '<button type="button" id="empty-explore-btn" class="mt-5 px-6 py-2.5 rounded-full bg-flame text-white text-xs font-bold shadow-flame">Explore Menu</button>' +
+            '</div>';
+          billBox.classList.add('hidden');
+          form.classList.add('hidden');
+          freeBox.classList.add('hidden');
+          const emptyBtn = document.getElementById('empty-explore-btn');
+          if (emptyBtn) emptyBtn.addEventListener('click', closeCartDrawer);
+          return;
+        }
+
+        if (orderMode === 'delivery') {
+          freeBox.classList.remove('hidden');
+          const remaining = Math.max(0, 299 - totals.subtotal);
+          const pct = Math.min(100, Math.round((totals.subtotal / 299) * 100));
+          const bar = document.getElementById('free-delivery-bar');
+          const txt = document.getElementById('free-delivery-text');
+          const pctEl = document.getElementById('free-delivery-pct');
+
+          bar.style.width = pct + '%';
+          pctEl.textContent = pct + '%';
+
+          if (remaining === 0) {
+            bar.classList.remove('bg-flame');
+            bar.classList.add('bg-herb');
+            txt.textContent = '🎉 Unlocked FREE Delivery!';
+            txt.className = 'text-herb font-extrabold';
+            pctEl.className = 'text-herb font-extrabold';
+          } else {
+            bar.classList.add('bg-flame');
+            bar.classList.remove('bg-herb');
+            txt.textContent = 'Add ₹' + remaining + ' more for FREE Delivery';
+            txt.className = 'text-espresso font-bold';
+            pctEl.className = 'text-flame font-bold';
+          }
+        } else {
+          freeBox.classList.add('hidden');
+        }
+
+        container.innerHTML = totals.items
+          .map(
+            (item) =>
+              '<div class="p-3.5 rounded-2xl bg-white border border-warmborder flex items-center justify-between gap-3 shadow-sm">' +
+              '<div class="min-w-0">' +
+              '<div class="flex items-center gap-2">' +
+              '<span class="' +
+              (item.isVeg ? 'fssai-veg' : 'fssai-nonveg') +
+              '"></span>' +
+              '<p class="text-sm font-bold text-espresso truncate">' +
+              item.name +
+              '</p>' +
+              '</div>' +
+              '<p class="text-xs text-taupe mt-1">₹' +
+              item.price +
+              ' × ' +
+              item.qty +
+              ' = <strong class="text-flame">₹' +
+              item.lineTotal +
+              '</strong></p>' +
+              '</div>' +
+              '<div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-peach border border-warmborder text-xs font-extrabold text-espresso shrink-0">' +
+              '<button type="button" data-cart-action="dec" data-id="' +
+              item.id +
+              '" class="w-5 h-5 hover:text-flame">−</button>' +
+              '<span>' +
+              item.qty +
+              '</span>' +
+              '<button type="button" data-cart-action="inc" data-id="' +
+              item.id +
+              '" class="w-5 h-5 hover:text-flame">+</button>' +
+              '</div>' +
+              '</div>'
+          )
+          .join('');
+
+        billBox.classList.remove('hidden');
+        form.classList.remove('hidden');
+
+        document.getElementById('bill-subtotal').textContent = '₹' + totals.subtotal;
+        document.getElementById('bill-discount').textContent = '-₹' + totals.discount;
+        document.getElementById('bill-delivery-label').textContent =
+          orderMode === 'pickup' ? 'Self-Pickup (Azadpur)' : 'Delivery Fee';
+        document.getElementById('bill-delivery').textContent =
+          totals.deliveryFee === 0 ? 'FREE' : '₹' + totals.deliveryFee;
+        document.getElementById('bill-grand-total').textContent = '₹' + totals.grandTotal;
+      }
+
+      function openCartDrawer() {
+        document.getElementById('cart-backdrop').classList.remove('hidden');
+        document.getElementById('cart-drawer').classList.remove('translate-x-full');
+        document.body.style.overflow = 'hidden';
+        renderCartDrawer();
+      }
+
+      function closeCartDrawer() {
+        document.getElementById('cart-backdrop').classList.add('hidden');
+        document.getElementById('cart-drawer').classList.add('translate-x-full');
+        document.body.style.overflow = '';
+      }
+
+      // 5. CONTACT KITCHEN MODAL
+      const contactModal = document.getElementById('contact-modal');
+      const modalWaMessage = document.getElementById('modal-wa-message');
+      const modalWaLink = document.getElementById('modal-wa-link');
+
+      function syncContactWaLink() {
+        const msg = modalWaMessage.value.trim() || 'Hi HELLO MEAL!';
+        modalWaLink.href = 'https://wa.me/' + KITCHEN.phoneRaw + '?text=' + encodeURIComponent(msg);
+      }
+
+      function openContactModal(prefill) {
+        if (prefill) modalWaMessage.value = prefill;
+        syncContactWaLink();
+        contactModal.classList.remove('hidden');
+        contactModal.classList.add('flex');
+      }
+
+      function closeContactModal() {
+        contactModal.classList.add('hidden');
+        contactModal.classList.remove('flex');
+      }
+
+      // 6. CATERING ESTIMATOR
+      function updateCateringEstimate() {
+        const guests = parseInt(document.getElementById('cater-slider').value, 10);
+        const rate = caterType === 'veg' ? 219 : 279;
+        const original = guests * rate;
+        const savings = Math.round(original * 0.15);
+        const finalPrice = original - savings;
+
+        document.getElementById('cater-guest-label').textContent = guests + ' Guests';
+        document.getElementById('cater-original').textContent = '₹' + original.toLocaleString('en-IN');
+        document.getElementById('cater-final').textContent = '₹' + finalPrice.toLocaleString('en-IN');
+        document.getElementById('cater-savings').textContent =
+          'You save ₹' + savings.toLocaleString('en-IN') + ' (15% Bulk Discount)';
+      }
+
+      // 7. NORTH DELHI DELIVERY ZONES
+      function renderZones() {
+        const container = document.getElementById('zone-pills');
+        if (!container) return;
+
+        container.innerHTML = ZONES.map((z) => {
+          const active = z.name === selectedZone.name;
+          return (
+            '<button type="button" data-zone="' +
+            z.name +
+            '" class="zone-pill-btn p-3 rounded-2xl border text-left flex items-center justify-between transition-all ' +
+            (active
+              ? 'bg-peach border-flame shadow-sm'
+              : 'bg-ivory hover:bg-peach border-warmborder hover:border-flame') +
+            '">' +
+            '<span class="text-sm font-bold text-espresso">' +
+            z.name +
+            '</span>' +
+            '<span class="px-2.5 py-1 rounded-full bg-emerald-50 text-herb text-[11px] font-extrabold">' +
+            z.eta +
+            '</span>' +
+            '</button>'
+          );
+        }).join('');
+
+        document.getElementById('zone-detail-title').textContent =
+          selectedZone.name + ' · ' + selectedZone.eta + ' dispatch';
+        document.getElementById('zone-detail-sub').textContent =
+          'Piping hot delivery from Azadpur to ' + selectedZone.name + '. Free above ₹299 (otherwise ₹30).';
+      }
+
+      // 8. EVENT LISTENERS & INITIALIZATION
+      document.addEventListener('DOMContentLoaded', () => {
+        // Category Tab Clicks
+        document.getElementById('category-tabs').addEventListener('click', (e) => {
+          const btn = e.target.closest('.cat-tab-btn');
+          if (!btn) return;
+          activeCategory = btn.getAttribute('data-cat');
+          renderCategoryTabs();
+          renderMenu();
+        });
+
+        // Menu Grid Add / Inc / Dec Clicks
+        document.getElementById('menu-grid').addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-action]');
+          if (!btn) return;
+          const id = parseInt(btn.getAttribute('data-id'), 10);
+          const action = btn.getAttribute('data-action');
+          if (action === 'add') addToCart(id);
+          else if (action === 'inc') updateQty(id, 1);
+          else if (action === 'dec') updateQty(id, -1);
+        });
+
+        // Search Input, Clear Button & Search Button
+        const searchInput = document.getElementById('menu-search-input');
+        const searchClear = document.getElementById('menu-search-clear');
+        const searchBtn = document.getElementById('menu-search-btn');
+
+        searchInput.addEventListener('input', (e) => {
+          searchQuery = e.target.value;
+          searchClear.classList.toggle('hidden', searchQuery.trim().length === 0);
+          renderMenu();
+        });
+
+        searchInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            searchQuery = searchInput.value;
+            renderMenu();
+          }
+        });
+
+        searchBtn.addEventListener('click', () => {
+          searchQuery = searchInput.value;
+          renderMenu();
+        });
+
+        searchClear.addEventListener('click', () => {
+          searchQuery = '';
+          searchInput.value = '';
+          searchClear.classList.add('hidden');
+          renderMenu();
+          searchInput.focus();
+        });
+
+        // Pure Veg Only Toggle
+        const vegToggle = document.getElementById('veg-only-toggle');
+        const vegTrack = document.getElementById('veg-toggle-track');
+        const vegKnob = document.getElementById('veg-toggle-knob');
+
+        function updateVegToggleUI() {
+          vegToggle.setAttribute('aria-checked', String(vegOnly));
+          if (vegOnly) {
+            vegToggle.classList.add('border-herb', 'bg-emerald-50/70');
+            vegToggle.classList.remove('border-warmborder', 'bg-white');
+            vegTrack.classList.add('bg-herb');
+            vegTrack.classList.remove('bg-warmborder');
+            vegKnob.classList.add('translate-x-5');
+            vegKnob.classList.remove('translate-x-0');
+          } else {
+            vegToggle.classList.remove('border-herb', 'bg-emerald-50/70');
+            vegToggle.classList.add('border-warmborder', 'bg-white');
+            vegTrack.classList.remove('bg-herb');
+            vegTrack.classList.add('bg-warmborder');
+            vegKnob.classList.remove('translate-x-5');
+            vegKnob.classList.add('translate-x-0');
+          }
+        }
+
+        vegToggle.addEventListener('click', () => {
+          vegOnly = !vegOnly;
+          updateVegToggleUI();
+          renderMenu();
+          showToast(vegOnly ? 'Pure Veg Only mode ON' : 'Showing all Veg & Non-Veg dishes');
+        });
+
+        // Reset Filters Button
+        document.getElementById('reset-filters-btn').addEventListener('click', () => {
+          activeCategory = 'All';
+          searchQuery = '';
+          vegOnly = false;
+          searchInput.value = '';
+          searchClear.classList.add('hidden');
+          updateVegToggleUI();
+          renderCategoryTabs();
+          renderMenu();
+        });
+
+        // Cart Drawer Controls
+        document.getElementById('nav-cart-btn').addEventListener('click', openCartDrawer);
+        document.getElementById('floating-cart-btn').addEventListener('click', openCartDrawer);
+        document.getElementById('close-cart-btn').addEventListener('click', closeCartDrawer);
+        document.getElementById('cart-backdrop').addEventListener('click', closeCartDrawer);
+        document.getElementById('mode-delivery-btn').addEventListener('click', () => setOrderMode('delivery'));
+        document.getElementById('mode-pickup-btn').addEventListener('click', () => setOrderMode('pickup'));
+
+        document.getElementById('cart-items-container').addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-cart-action]');
+          if (!btn) return;
+          const id = parseInt(btn.getAttribute('data-id'), 10);
+          const action = btn.getAttribute('data-cart-action');
+          updateQty(id, action === 'inc' ? 1 : -1);
+        });
+
+        // Checkout Form Submission
+        const orderModal = document.getElementById('order-modal');
+        document.getElementById('close-order-modal-btn').addEventListener('click', () => {
+          orderModal.classList.add('hidden');
+          orderModal.classList.remove('flex');
+        });
+        orderModal.addEventListener('click', (e) => {
+          if (e.target === orderModal) {
+            orderModal.classList.add('hidden');
+            orderModal.classList.remove('flex');
+          }
+        });
+
+        document.getElementById('checkout-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const errBox = document.getElementById('checkout-error');
+          errBox.classList.add('hidden');
+
+          const name = document.getElementById('cust-name').value.trim();
+          const phone = document.getElementById('cust-phone').value.trim();
+          const locality = document.getElementById('cust-locality').value;
+          const address = document.getElementById('cust-address').value.trim();
+          const notes = document.getElementById('cust-notes').value.trim();
+
+          if (!name) {
+            errBox.textContent = 'Please enter your full name.';
+            errBox.classList.remove('hidden');
+            return;
+          }
+          if (!phone || phone.replace(/\D/g, '').length < 10) {
+            errBox.textContent = 'Please enter a valid 10-digit mobile number.';
+            errBox.classList.remove('hidden');
+            return;
+          }
+          if (orderMode === 'delivery' && !address) {
+            errBox.textContent = 'Please enter your complete delivery address.';
+            errBox.classList.remove('hidden');
+            return;
+          }
+
+          const orderId = 'HM-' + Math.floor(1000 + Math.random() * 9000);
+          const totals = getCartTotals();
+          const itemLines = totals.items.map((i) => '• ' + i.qty + 'x ' + i.name + ' — ₹' + i.lineTotal).join('\n');
+
+          lastTicketText = [
+            '🔥 *NEW DIRECT ORDER — HELLO MEAL*',
+            '*Order ID:* #' + orderId,
+            '--------------------------------',
+            '*Mode:* ' + (orderMode === 'delivery' ? 'Home Delivery' : 'Self-Pickup (Azadpur)'),
+            '*Name:* ' + name,
+            '*Phone:* ' + phone,
+            orderMode === 'delivery'
+              ? '*Area:* ' + locality + '\n*Address:* ' + address
+              : '*Pickup Location:* GT Karnal Rd, Azadpur',
+            notes ? '*Note:* ' + notes : null,
+            '--------------------------------',
+            '*Items:*',
+            itemLines,
+            '--------------------------------',
+            'Subtotal: ₹' + totals.subtotal,
+            '10% Direct Discount: -₹' + totals.discount,
+            'Delivery Fee: ' + (totals.deliveryFee === 0 ? 'FREE' : '₹' + totals.deliveryFee),
+            '*GRAND TOTAL: ₹' + totals.grandTotal + '*',
+          ]
+            .filter(Boolean)
+            .join('\n');
+
+          document.getElementById('order-id-label').textContent = 'Order ID: #' + orderId;
+          document.getElementById('order-ticket-preview').textContent = lastTicketText;
+          document.getElementById('confirm-wa-btn').href =
+            'https://wa.me/' + KITCHEN.phoneRaw + '?text=' + encodeURIComponent(lastTicketText);
+
+          closeCartDrawer();
+          orderModal.classList.remove('hidden');
+          orderModal.classList.add('flex');
+        });
+
+        document.getElementById('copy-order-btn').addEventListener('click', () => {
+          copyToClipboard(lastTicketText, 'Order message copied!');
+        });
+
+        // Contact Kitchen Modal Wiring
+        document.querySelectorAll('[data-open-contact]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            openContactModal(btn.getAttribute('data-open-contact'));
+          });
+        });
+
+        document.getElementById('close-contact-btn').addEventListener('click', closeContactModal);
+        contactModal.addEventListener('click', (e) => {
+          if (e.target === contactModal) closeContactModal();
+        });
+
+        modalWaMessage.addEventListener('input', syncContactWaLink);
+
+        document.querySelectorAll('.preset-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            modalWaMessage.value = btn.getAttribute('data-preset');
+            syncContactWaLink();
+          });
+        });
+
+        document.getElementById('copy-number-btn').addEventListener('click', () => {
+          copyToClipboard(KITCHEN.phoneDisplay, 'Phone number copied: ' + KITCHEN.phoneDisplay);
+        });
+
+        document.getElementById('copy-address-btn').addEventListener('click', () => {
+          copyToClipboard(KITCHEN.address, 'Azadpur kitchen address copied!');
+        });
+
+        // Catering Estimator Wiring
+        const vegBtn = document.getElementById('cater-veg-btn');
+        const mixBtn = document.getElementById('cater-mixed-btn');
+
+        vegBtn.addEventListener('click', () => {
+          caterType = 'veg';
+          vegBtn.className = 'p-4 rounded-2xl border-2 border-flame bg-peach/70 text-left transition-all';
+          mixBtn.className = 'p-4 rounded-2xl border-2 border-warmborder bg-white hover:border-marigold text-left transition-all';
+          updateCateringEstimate();
+        });
+
+        mixBtn.addEventListener('click', () => {
+          caterType = 'mixed';
+          mixBtn.className = 'p-4 rounded-2xl border-2 border-flame bg-peach/70 text-left transition-all';
+          vegBtn.className = 'p-4 rounded-2xl border-2 border-warmborder bg-white hover:border-marigold text-left transition-all';
+          updateCateringEstimate();
+        });
+
+        document.getElementById('cater-slider').addEventListener('input', updateCateringEstimate);
+
+        document.getElementById('cater-quote-btn').addEventListener('click', () => {
+          const guests = document.getElementById('cater-slider').value;
+          const label = caterType === 'veg' ? 'Pure Veg Spread' : 'Veg + Non-Veg Mixed Spread';
+          const est = document.getElementById('cater-final').textContent;
+          openContactModal(
+            'Hi HELLO MEAL! I would like a Party / Bulk Catering quote:\n• Spread: ' +
+              label +
+              '\n• Guests: ' +
+              guests +
+              '\n• Estimated Total (with 15% Bulk Discount): ' +
+              est
+          );
+        });
+
+        // North Delhi Zones Wiring
+        document.getElementById('zone-pills').addEventListener('click', (e) => {
+          const btn = e.target.closest('.zone-pill-btn');
+          if (!btn) return;
+          const name = btn.getAttribute('data-zone');
+          selectedZone = ZONES.find((z) => z.name === name) || ZONES[0];
+          renderZones();
+        });
+
+        document.getElementById('zone-apply-btn').addEventListener('click', () => {
+          setOrderMode('delivery');
+          const sel = document.getElementById('cust-locality');
+          if (sel) sel.value = selectedZone.name;
+          showToast('Delivery area set to ' + selectedZone.name + ' (' + selectedZone.eta + ')');
+          document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenu = document.getElementById('mobile-menu');
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // INITIAL RENDER ON LOAD
+        document.getElementById('footer-year').textContent = new Date().getFullYear();
+        updateISTStatus();
+        setInterval(updateISTStatus, 60000);
+        renderCategoryTabs();
+        renderMenu();
+        updateCateringEstimate();
+        renderZones();
+        syncContactWaLink();
+      });
+    })();
+  </script>
+</body>
+</html>
